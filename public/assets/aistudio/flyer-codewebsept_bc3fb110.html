@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- =============================================
+    META INFORMATIONS
+    ============================================= -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flyer CodeWebSept</title>
+    
+    <!-- =============================================
+    STYLES CSS
+    ============================================= -->
+    <style>
+        /* =============================================
+        RESET ET BASE - Réinitialisation des styles
+        ============================================= -->
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* =============================================
+        PAGE FLYER - Format A4 (210mm x 297mm)
+        ============================================= */
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+
+        /* =============================================
+        BODY - Style du fond de page
+        ============================================= */
+        body {
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            background: #1a0a0a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* =============================================
+        CONTENEUR DU FLYER - Carte principale
+        Taille fixe pour tenir sur une page A4
+        ============================================= */
+        .flyer {
+            width: 200mm;
+            height: 287mm;
+            background: linear-gradient(180deg, #0a0a0a 0%, #1a0505 50%, #0a0a0a 100%);
+            border: 3px solid #ff0033;
+            border-radius: 15px;
+            padding: 10mm;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 0 30px rgba(255, 0, 51, 0.5),
+                0 0 60px rgba(255, 102, 0, 0.3),
+                inset 0 0 50px rgba(255, 0, 51, 0.1);
+        }
+
+        /* Image de fond légèrement transparente */
+        .flyer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('/assets/images/footsept1.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Conteneur du contenu au-dessus du fond */
+        .flyer-content {
+            position: relative;
+            z-index: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 6mm;
+            padding-top: 10mm;
+        }
+
+        /* =============================================
+        HEADER DU FLYER - Logo et slogan
+        ============================================= */
+        .flyer-header {
+            text-align: center;
+            width: 100%;
+        }
+
+        /* Logo texte avec dégradé cyberpunk */
+        .logo-text {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, #ff0033, #ff6600, #ffcc00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 0, 51, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        /* Animation de lueur pour le logo */
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 5px #ff0033); }
+            to { filter: drop-shadow(0 0 15px #ff6600); }
+        }
+
+        /* Slogan sous le logo */
+        .tagline {
+            font-size: 1rem;
+            color: #ff6600;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-top: 2mm;
+        }
+
+        /* =============================================
+        SECTION TITRE - Métier principal
+        ============================================= */
+        .name-section {
+            text-align: center;
+            padding: 3mm 5mm;
+            background: rgba(255, 0, 51, 0.1);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 102, 0, 0.3);
+            width: 100%;
+        }
+
+        /* Titre du métier */
+        .title {
+            font-size: 1.5rem;
+            color: #ffcc00;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* =============================================
+        LISTE DES SERVICES - Grille des compétences
+        ============================================= */
+        .services {
+            width: 100%;
+            margin-bottom: 4mm;
+        }
+
+        /* Titre de section services */
+        .services-title {
+            font-size: 1.2rem;
+            color: #ff0033;
+            text-align: center;
+            margin-bottom: 4mm;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Émoji du titre services - DOUBLÉE */
+        .title-emoji {
+            font-size: 1.8rem;
+            vertical-align: middle;
+            line-height: 1;
+        }
+
+        /* Grille 2 colonnes */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3mm;
+        }
+
+        /* Item de service individuel */
+        .service-item {
+            display: flex;
+            align-items: center;
+            gap: 3mm;
+            padding: 3mm 4mm;
+            background: rgba(255, 102, 0, 0.15);
+            border-left: 2px solid #ff6600;
+            font-size: 0.9rem;
+            color: #ffffff;
+            font-weight: 500;
+            border-radius: 0 4px 4px 0;
+        }
+
+        /* Icône du service - DOUBLÉE */
+        .service-icon {
+            font-size: 1.6rem;
+            line-height: 1;
+        }
+
+        /* =============================================
+        QR CODE SECTION - Lien vers le site
+        ============================================= */
+        .qr-section {
+            text-align: center;
+            padding: 5mm;
+            background: transparent;
+            border-radius: 10px;
+            border: 3px solid #ffcc00;
+            box-shadow: 
+                0 0 15px rgba(255, 204, 0, 0.6),
+                0 0 30px rgba(255, 102, 0, 0.3);
+            width: 100%;
+        }
+
+        /* Conteneur du QR Code */
+        .qr-code {
+            width: 40mm;
+            height: 40mm;
+            margin: 0 auto 3mm;
+            background: white;
+            padding: 2mm;
+            border-radius: 6px;
+            border: 2px solid #ff0033;
+        }
+
+        /* Image QR Code */
+        .qr-code img {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Texte sous le QR */
+        .qr-text {
+            font-size: 1rem;
+            color: #ffcc00;
+            font-weight: 700;
+        }
+
+        /* Émoji du QR - DOUBLÉE */
+        .qr-emoji {
+            font-size: 1.8rem;
+            vertical-align: middle;
+            line-height: 1;
+        }
+
+        /* Sous-texte URL */
+        .qr-subtext {
+            font-size: 0.8rem;
+            color: #ff6600;
+            margin-top: 2mm;
+            font-weight: 600;
+        }
+
+        /* =============================================
+        CONTACT - Section email uniquement
+        ============================================= */
+        .contact-section {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2mm;
+        }
+
+        /* Item de contact centré */
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14mm;
+        }
+
+        /* Icône de contact - DOUBLÉE */
+        .contact-icon {
+            font-size: 3.4rem;
+            line-height: 1;
+        }
+
+        /* Valeur du contact (email) */
+        .contact-value {
+            font-size: 2.2rem;
+            color: #ffcc00;
+            font-weight: 700;
+        }
+
+        /* Label sous le contact */
+        .contact-label {
+            font-size: 0.7rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* =============================================
+        COINS DÉCORATIFS - Éléments graphiques
+        ============================================= */
+        .corner {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border: 2px solid #ff0033;
+            z-index: 2;
+        }
+
+        /* Positionnement des 4 coins */
+        .corner-tl { top: 4mm; left: 4mm; border-right: none; border-bottom: none; }
+        .corner-tr { top: 4mm; right: 4mm; border-left: none; border-bottom: none; }
+        .corner-bl { bottom: 4mm; left: 4mm; border-right: none; border-top: none; }
+        .corner-br { bottom: 4mm; right: 4mm; border-left: none; border-top: none; }
+
+        /* =============================================
+        BOUTON IMPRIMER - Visible à l'écran seulement
+        ============================================= */
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #ff0033, #ff6600);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 0, 51, 0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+            z-index: 1000;
+        }
+
+        /* Hover du bouton */
+        .print-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 0, 51, 0.7);
+        }
+
+        /* =============================================
+        STYLES D'IMPRESSION - Version imprimable
+        ============================================= */
+        @media print {
+            /* Cacher le bouton d'impression */
+            .print-btn { 
+                display: none !important; 
+            }
+
+            /* Reset complet pour impression A4 */
+            html, body {
+                width: 210mm !important;
+                height: 297mm !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: hidden !important;
+                background: white !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+            }
+            
+            /* Flyer version imprimable - UNE SEULE PAGE A4 avec bordure visible */
+            .flyer { 
+                box-shadow: none !important; 
+                border-radius: 8px !important;
+                margin: 5mm auto !important;
+                padding: 8mm !important;
+                border: 3px solid #cc0000 !important;
+                width: 200mm !important;
+                height: 287mm !important;
+                max-height: 287mm !important;
+                overflow: hidden !important;
+                page-break-inside: avoid !important;
+                page-break-after: avoid !important;
+                break-inside: avoid !important;
+                position: relative !important;
+                background: linear-gradient(180deg, #f8f8f8 0%, #ffffff 50%, #f8f8f8 100%) !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+            }
+
+            /* Image de fond pour impression */
+            .flyer::before {
+                opacity: 0.08 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            /* Contenu centré */
+            .flyer-content {
+                justify-content: center !important;
+                gap: 3mm !important;
+            }
+
+            /* Logo en dégradé pour impression */
+            .logo-text {
+                background: linear-gradient(135deg, #cc0000, #ff6600) !important;
+                -webkit-background-clip: text !important;
+                background-clip: text !important;
+                -webkit-text-fill-color: transparent !important;
+                animation: none !important;
+                filter: none !important;
+            }
+
+            /* Tagline en rouge */
+            .tagline {
+                color: #cc3300 !important;
+            }
+
+            /* Section nom en gris clair */
+            .name-section {
+                background: rgba(200, 200, 200, 0.3) !important;
+                border: 1px solid #cc3300 !important;
+            }
+
+            /* Titre en noir */
+            .title {
+                color: #333 !important;
+            }
+
+            /* Titre services en rouge foncé */
+            .services-title {
+                color: #cc0000 !important;
+            }
+
+            /* Items de service lisibles */
+            .service-item {
+                background: rgba(200, 200, 200, 0.3) !important;
+                border-left: 2px solid #cc3300 !important;
+                color: #222 !important;
+            }
+
+            /* QR Section transparent avec bordure */
+            .qr-section {
+                background: transparent !important;
+                border: 2px solid #cc3300 !important;
+                box-shadow: none !important;
+            }
+
+            .qr-code {
+                border: 2px solid #333 !important;
+                background: white !important;
+            }
+
+            .qr-text {
+                color: #333 !important;
+            }
+
+            .qr-subtext {
+                color: #cc0000 !important;
+            }
+
+            /* Contact lisible */
+            .contact-value {
+                color: #cc3300 !important;
+            }
+
+            .contact-label {
+                color: #666 !important;
+            }
+
+            /* Coins décoratifs */
+            .corner {
+                border-color: #cc0000 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- =============================================
+        BOUTON D'IMPRESSION
+    ============================================= -->
+    <button class="print-btn" onclick="window.print()">🖨️ Imprimer le Flyer</button>
+
+    <!-- =============================================
+        FLYER PRINCIPAL
+    ============================================= -->
+    <div class="flyer">
+        <!-- =============================================
+            COINS DÉCORATIFS CYBERPUNK
+        ============================================= -->
+        <div class="corner corner-tl"></div>
+        <div class="corner corner-tr"></div>
+        <div class="corner corner-bl"></div>
+        <div class="corner corner-br"></div>
+
+        <!-- =============================================
+            CONTENEUR DU CONTENU
+        ============================================= -->
+        <div class="flyer-content">
+            <!-- =============================================
+                HEADER - Logo et tagline
+            ============================================= -->
+            <header class="flyer-header">
+                <div class="logo-text">CodeWebSept</div>
+                <div class="tagline">By Seven</div>
+            </header>
+
+            <!-- =============================================
+                SECTION TITRE - Métier (sans le nom)
+            ============================================= -->
+            <section class="name-section">
+                <div class="title">Concepteur-Développeur Web/Mobile</div>
+            </section>
+
+            <!-- =============================================
+                SERVICES PROPOSÉS - Grille compacte
+            ============================================= -->
+            <section class="services">
+                <h2 class="services-title"><span class="title-emoji">🔧</span> Mes Services</h2>
+                <div class="services-grid">
+                    <div class="service-item">
+                        <span class="service-icon">💻</span>
+                        <span>Développement Web</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-icon">📱</span>
+                        <span>Réparation Android</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-icon">🪟</span>
+                        <span>Maintenance Windows</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-icon">🍎</span>
+                        <span>Installation macOS</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-icon">🐧</span>
+                        <span>Installation Linux</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-icon">🌐</span>
+                        <span>Config Réseaux</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-icon">💡</span>
+                        <span>Fibre FTTH</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-icon">🛡️</span>
+                        <span>Sécurité Info</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================
+                QR CODE - Mis en évidence
+            ============================================= -->
+            <section class="qr-section">
+                <div class="qr-code">
+                    <!-- QR Code généré via API QR Server -->
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://codewebsept.netlify.app/&bgcolor=ffffff&color=cc0000" 
+                        alt="QR Code vers le site CodeWebSept">
+                </div>
+                <div class="qr-text"><span class="qr-emoji">📲</span> Scannez pour visiter mon site</div>
+                <div class="qr-subtext">https://codewebsept.netlify.app/</div>
+            </section>
+
+            <!-- =============================================
+                CONTACT - Email uniquement
+            ============================================= -->
+            <section class="contact-section">
+                <div class="contact-item">
+                    <span class="contact-icon">✉️</span>
+                    <span class="contact-value">codewebsept@gmail.com</span>
+                    <!-- <span class="contact-label">Email</span> -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- =============================================
+        SCRIPT - Console log
+    ============================================= -->
+    <script>
+        /* Log de confirmation */
+        console.log('🔥 Flyer CodeWebSept prêt à imprimer !');
+    </script>
+</body>
+</html>

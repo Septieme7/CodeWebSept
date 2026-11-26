@@ -1,0 +1,363 @@
+/* =============================================
+   CODEWEBSEPT - STYLE BASE (Variables, Thèmes & Reset)
+   Palette Cyberpunk : Noir, Rouge, Orange, Jaune
+   Thèmes : Dark, Sunset (Crépuscule Cyberpunk), Light
+   Auteur : Ben Astier - By Seven
+   ============================================= */
+
+/* =============================================
+   VARIABLES :ROOT - Configuration globale
+   ============================================= */
+:root {
+    /* Couleurs principales Cyberpunk - Mode sombre par défaut */
+    --cyber-black: #0a0a0a;
+    --cyber-dark: #1a0a0a;
+    --cyber-red: #ff0033;
+    --cyber-red-dark: #cc0029;
+    --cyber-orange: #ff6600;
+    --cyber-yellow: #ffcc00;
+    --cyber-yellow-bright: #ffff00;
+
+    /* Palette d'accentuation standardisée */
+    --accent-1: var(--cyber-red);
+    --accent-2: var(--cyber-orange);
+    --accent-3: var(--cyber-yellow);
+    --accent-grad: linear-gradient(135deg, var(--cyber-red), var(--cyber-orange), var(--cyber-yellow));
+
+    /* Surfaces et fonds globaux */
+    --bg: var(--cyber-black);
+    --surface: var(--cyber-dark);
+    --surface-2: rgba(26, 10, 10, 0.85);
+    --surface-solid: #1a0a0a;
+    --text: #00ff00;
+    --text-primary: #00ff00;
+    --text-secondary: #00cc00;
+    --text-muted: #009900;
+    --border-strong: rgba(255, 0, 51, 0.55);
+
+    /* Dégradés Cyberpunk */
+    --gradient-fire: linear-gradient(135deg, var(--cyber-red), var(--cyber-orange), var(--cyber-yellow));
+    --gradient-dark: linear-gradient(180deg, var(--cyber-black), var(--cyber-dark));
+    --gradient-glow: linear-gradient(90deg, var(--cyber-red), var(--cyber-orange));
+
+    /* Ombres et effets lumineux */
+    --glow-red: 0 0 20px rgba(255, 0, 51, 0.5);
+    --glow-orange: 0 0 20px rgba(255, 102, 0, 0.5);
+    --glow-yellow: 0 0 20px rgba(255, 204, 0, 0.5);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    --glow: var(--glow-red);
+
+    /* Dimensions de mise en page */
+    --header-height: 82px;
+    --footer-height: 120px;
+
+    /* Transitions globales */
+    --transition: 0.3s ease;
+    --transition-fast: 0.2s ease;
+    --transition-medium: 0.4s ease;
+    --transition-slow: 0.6s ease;
+
+    /* Courbes et dimensions du Toggle 3 positions */
+    --heavy: cubic-bezier(0.65, 0, 0.35, 1);
+    --settle: cubic-bezier(0.16, 1, 0.3, 1);
+    --t-toggle: 700ms;
+    --w: 144px;
+    --h: 48px;
+    --pad: 4px;
+    --knob-size: calc(var(--h) - var(--pad) * 2);
+    --travel: calc((var(--w) - var(--pad) * 2 - var(--knob-size)) / 2);
+
+    /* Polices */
+    --font-main: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+    --font-body: var(--font-main);
+    --font-mono: 'Consolas', 'Monaco', 'Courier New', monospace;
+}
+
+/* =============================================
+   THÈME DARK (Mode sombre par défaut)
+   ============================================= */
+[data-theme="dark"] {
+    --cyber-black: #0a0a0a;
+    --cyber-dark: #1a0a0a;
+    --cyber-red: #ff0033;
+    --cyber-orange: #ff6600;
+    --cyber-yellow: #ffcc00;
+
+    --accent-1: #ff0033;
+    --accent-2: #ff6600;
+    --accent-3: #ffcc00;
+    --accent-grad: linear-gradient(135deg, #ff0033, #ff6600, #ffcc00);
+    --gradient-fire: linear-gradient(135deg, #ff0033, #ff6600, #ffcc00);
+
+    --bg: #0a0a0a;
+    --surface: #1a0a0a;
+    --surface-2: #140707;
+    --surface-solid: #1a0a0a;
+    --text: #00ff00;
+    --text-primary: #00ff00;
+    --text-secondary: #00cc00;
+    --text-muted: #009900;
+    --border-strong: rgba(255, 0, 51, 0.6);
+
+    /* Variables du Toggle en mode Dark */
+    --t1: #140707;
+    --t2: #240a0d;
+    --t3: #380d14;
+    --stop: #ff9966;
+    --knob: #0a0a0a;
+    --glyph: #ff6600;
+    --rim: rgba(255, 0, 51, 0.45);
+}
+
+/* =============================================
+   THÈME SUNSET (3ème couleur intermédiaire crépusculaire)
+   Ni noir profond, ni blanc pur : ambiance braise/pourpre cyberpunk
+   ============================================= */
+[data-theme="sunset"] {
+    --cyber-black: #1e112a;
+    --cyber-dark: #2c183e;
+    --cyber-red: #ff2a6d;
+    --cyber-red-dark: #d91b5c;
+    --cyber-orange: #ff7b00;
+    --cyber-yellow: #ffd000;
+    --cyber-yellow-bright: #ffe64d;
+
+    --accent-1: #ff2a6d;
+    --accent-2: #ff7b00;
+    --accent-3: #ffd000;
+    --accent-grad: linear-gradient(135deg, #ff2a6d, #ff7b00, #ffd000);
+    --gradient-fire: linear-gradient(135deg, #ff2a6d, #ff7b00, #ffd000);
+    --gradient-dark: linear-gradient(180deg, #1e112a, #2c183e);
+    --gradient-glow: linear-gradient(90deg, #ff2a6d, #ff7b00);
+
+    --bg: #1e112a;
+    --surface: #2c183e;
+    --surface-2: #231332;
+    --surface-solid: #2c183e;
+    --text: #ffeef8;
+    --text-primary: #ffeef8;
+    --text-secondary: #f3c6ff;
+    --text-muted: #c996e0;
+    --border-strong: rgba(255, 123, 0, 0.55);
+
+    --glow-red: 0 0 20px rgba(255, 42, 109, 0.5);
+    --glow-orange: 0 0 20px rgba(255, 123, 0, 0.5);
+    --glow-yellow: 0 0 20px rgba(255, 208, 0, 0.5);
+
+    /* Variables du Toggle en mode Sunset */
+    --t1: #160c22;
+    --t2: #2e1747;
+    --t3: #4c2160;
+    --stop: #ffeef8;
+    --knob: #140a1e;
+    --glyph: #ff7b00;
+    --rim: rgba(255, 123, 0, 0.45);
+}
+
+/* =============================================
+   THÈME LIGHT (Mode clair - Variables optimisées pour lisibilité)
+   ============================================= */
+[data-theme="light"] {
+    --cyber-black: #f5f7fa;
+    --cyber-dark: #2c3e50;
+    --cyber-red: #c0392b;
+    --cyber-red-dark: #a93226;
+    --cyber-orange: #d35400;
+    --cyber-yellow: #f39c12;
+    --cyber-yellow-bright: #f1c40f;
+
+    --accent-1: #c0392b;
+    --accent-2: #d35400;
+    --accent-3: #f39c12;
+    --accent-grad: linear-gradient(135deg, #c0392b, #d35400, #f39c12);
+    --gradient-fire: linear-gradient(135deg, #c0392b, #d35400, #f39c12);
+    --gradient-dark: linear-gradient(180deg, #2c3e50, #1e2b38);
+    --gradient-glow: linear-gradient(90deg, #c0392b, #d35400);
+
+    --bg: #f5f7fa;
+    --surface: #2c3e50;
+    --surface-2: #22303f;
+    --surface-solid: #2c3e50;
+    --text: #ffffff;
+    --text-primary: #ffffff;
+    --text-secondary: #ecf0f1;
+    --text-muted: #bdc3c7;
+    --border-strong: rgba(192, 57, 43, 0.55);
+
+    --glow-red: 0 0 20px rgba(192, 57, 43, 0.5);
+    --glow-orange: 0 0 20px rgba(211, 84, 0, 0.5);
+    --glow-yellow: 0 0 20px rgba(243, 156, 18, 0.5);
+
+    /* Variables du Toggle en mode Light */
+    --t1: #e4eaf2;
+    --t2: #d0dce9;
+    --t3: #b8c9dc;
+    --stop: #2c3e50;
+    --knob: #ffffff;
+    --glyph: #d35400;
+    --rim: rgba(192, 57, 43, 0.35);
+}
+
+/* =============================================
+   DÉFAUT SANS ATTRIBUT DATA-THEME
+   ============================================= */
+body:not([data-theme]) {
+    --cyber-black: #0a0a0a;
+    --cyber-dark: #1a0a0a;
+    --text-primary: #00ff00;
+    --text-secondary: #00cc00;
+    --text-muted: #009900;
+}
+
+/* =============================================
+   RESET & BASE
+   ============================================= */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+::selection {
+    background: var(--cyber-red);
+    color: #ffffff;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--cyber-black);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gradient-fire);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--cyber-red);
+}
+
+/* =============================================
+   HTML & BODY (Transition fluide entre les thèmes)
+   ============================================= */
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-main);
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: none;
+    transition: background 700ms cubic-bezier(0.65, 0, 0.35, 1),
+                color 700ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+html.is-instant *,
+html.is-instant *::before,
+html.is-instant *::after {
+    transition: none !important;
+}
+
+@media (hover: none) {
+    body {
+        cursor: auto;
+    }
+}
+
+/* =============================================
+   ICÔNES SVG UNIFORMES (Règle couleur unie)
+   ============================================= */
+.svg-icon {
+    width: 1em;
+    height: 1em;
+    display: inline-block;
+    vertical-align: middle;
+    fill: none;
+    stroke: var(--accent-2);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+    color: var(--accent-2);
+}
+
+/* =============================================
+   CANVAS BACKGROUND
+   ============================================= */
+#bgCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* =============================================
+   CURSEUR PERSONNALISÉ OPTIMISÉ
+   ============================================= */
+#customCursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 10000;
+    mix-blend-mode: difference;
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+}
+
+.cursor-dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: var(--cyber-yellow);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: transform 0.08s ease;
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+.cursor-ring {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--cyber-red);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.12s ease-out;
+    opacity: 0.7;
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+.cursor-hover .cursor-dot {
+    transform: translate(-50%, -50%) scale(2);
+    background: var(--cyber-red);
+}
+
+.cursor-hover .cursor-ring {
+    transform: translate(-50%, -50%) scale(1.5);
+    border-color: var(--cyber-yellow);
+    opacity: 1;
+}
+
+@media (hover: none) {
+    #customCursor {
+        display: none;
+    }
+}

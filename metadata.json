@@ -1,0 +1,6 @@
+{
+  "name": "CodeWebSept - Ben Astier",
+  "description": "Concepteur-développeur Web/Mobile. Maintenance, réparation et création de codes. Expert Windows, Android, Linux, Mac et réseaux.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

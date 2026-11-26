@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark" data-mood="dark">
 <head>
     <!-- ========================================
-        META TAGS - Configuration de base
+        META TAGS - Configuration de base & SEO
     ======================================== -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,22 +10,23 @@
     <meta name="keywords" content="développeur web, maintenance informatique, réparation PC, création site web, HTML, CSS, JavaScript, Android, Windows, Linux, réseau, FTTH">
     <meta name="author" content="Ben Astier - CodeWebSept">
     <meta name="robots" content="index, follow">
-    
+
     <!-- ========================================
         OPEN GRAPH - Partage réseaux sociaux
     ======================================== -->
     <meta property="og:title" content="CodeWebSept - Ben Astier | Développeur & Technicien Informatique">
-    <meta property="og:description" content="Concepteur-développeur Web/Mobile. Maintenance, réparation et création de codes.">
+    <meta property="og:description" content="Concepteur-développeur Web/Mobile. Maintenance, réparation et création de codes. Expert Windows, Android, Linux, Mac et réseaux.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://codewebsept.fr">
     <meta property="og:image" content="assets/images/picSept1.png">
-    
+    <meta name="twitter:card" content="summary_large_image">
+
     <!-- ========================================
         THEME & COULEURS
     ======================================== -->
     <meta name="theme-color" content="#1a0a0a">
     <meta name="msapplication-TileColor" content="#1a0a0a">
-    
+
     <!-- ========================================
         FAVICONS & ICONES
     ======================================== -->
@@ -33,26 +34,26 @@
     <link rel="icon" type="image/png" sizes="32x32" href="assets/icon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="assets/icon/favicon-16x16.png">
     <link rel="shortcut icon" href="assets/icon/favicon.ico">
-    <link rel="manifest" href="assets/manifest/site.webmanifest">
-    
+    <link rel="manifest" href="site.webmanifest">
+
     <!-- ========================================
-        FEUILLE DE STYLE EXTERNE
+        FEUILLE DE STYLE EXTERNE MODULAIRE
     ======================================== -->
     <link rel="stylesheet" href="assets/css/style.css">
-    
+
     <!-- ========================================
         TITRE DE LA PAGE
     ======================================== -->
-    <title>CodeWebSept | Ben Astier - Développeur & Technicien Informatique</title>
+    <title>CodeWebSept - Ben Astier</title>
 </head>
 <body>
     <!-- ========================================
         CANVAS BACKGROUND - Effet géométrique animé
     ======================================== -->
     <canvas id="bgCanvas" aria-hidden="true"></canvas>
-    
+
     <!-- ========================================
-        CURSEUR PERSONNALISE - Suit la souris
+        CURSEUR PERSONNALISÉ - Suit la souris
     ======================================== -->
     <div id="customCursor" aria-hidden="true">
         <div class="cursor-dot"></div>
@@ -60,7 +61,7 @@
     </div>
 
     <!-- ========================================
-        HEADER - En-tête avec navigation
+        HEADER - En-tête avec navigation et contrôles
     ======================================== -->
     <header id="mainHeader">
         <!-- Logo et titre principal -->
@@ -68,34 +69,129 @@
             <h1 class="glitch-text" data-text="CodeWebSept">CodeWebSept</h1>
             <span class="tagline">By Seven</span>
         </div>
-        
+
         <!-- Navigation principale -->
         <nav class="main-nav" aria-label="Navigation principale">
             <ul>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-                <li><a href="#competences" class="nav-link">Compétences</a></li>
-                <li><a href="#services" class="nav-link">Services</a></li>
-                <li><a href="#hobby" class="nav-link">Hobby</a></li>
-                <li><a href="#creations" class="nav-link">Créations</a></li>
+                <li><a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a></li>
+                <li><a href="#competences" class="nav-link" data-i18n="nav_skills">Compétences</a></li>
+                <li><a href="#services" class="nav-link" data-i18n="nav_services">Services</a></li>
+                <li><a href="#hobby" class="nav-link" data-i18n="nav_hobby">Hobby</a></li>
+                <li><a href="#creations" class="nav-link" data-i18n="nav_creations">Créations</a></li>
             </ul>
         </nav>
-        
-        <!-- Boutons utilitaires -->
+
+        <!-- Contrôles : Switch FR/EN, Toggle Thème Light/Sunset/Dark + Son, Plein écran -->
         <div class="header-controls">
-            <!-- Bouton thème sombre/clair -->
-            <button id="themeToggle" class="control-btn" aria-label="Changer le thème" title="Mode Sombre/Clair">
-                <span class="icon-sun">☀️</span>
-                <span class="icon-moon">🌙</span>
-            </button>
-            
-            <!-- Bouton plein écran -->
-            <button id="fullscreenToggle" class="control-btn" aria-label="Plein écran" title="Plein écran">
-                <span class="icon-expand">🖥️</span>
+            <!-- Switch de langue FR / EN uniquement -->
+            <div class="lang-switch" role="group" aria-label="Langue / Language">
+                <button type="button" class="lang-btn is-active" data-lang="fr" aria-label="Français" aria-current="true">FR</button>
+                <button type="button" class="lang-btn" data-lang="en" aria-label="English">EN</button>
+            </div>
+
+            <!-- Toggle Thème 3 positions (Light / Sunset / Dark) + Bouton Son -->
+            <div class="demo">
+                <div class="toggle" role="radiogroup" aria-label="Thème de couleur">
+                    <span class="toggle__knob" aria-hidden="true">
+                        <span class="toggle__face">
+                            <!-- Glyphe Soleil (Light) -->
+                            <svg class="glyph glyph--sun" data-for="light" viewBox="0 0 48 48">
+                                <defs>
+                                    <radialGradient id="sun-core" cx="40%" cy="35%" r="70%">
+                                        <stop offset="0" stop-color="#a8ecff" />
+                                        <stop offset="1" stop-color="#00d4ff" />
+                                    </radialGradient>
+                                </defs>
+                                <g class="sun-rays">
+                                    <g transform="rotate(0 24 24)"><line class="ray" style="--n:0" x1="24" y1="4" x2="24" y2="9.5" /></g>
+                                    <g transform="rotate(45 24 24)"><line class="ray" style="--n:1" x1="24" y1="4" x2="24" y2="9.5" /></g>
+                                    <g transform="rotate(90 24 24)"><line class="ray" style="--n:2" x1="24" y1="4" x2="24" y2="9.5" /></g>
+                                    <g transform="rotate(135 24 24)"><line class="ray" style="--n:3" x1="24" y1="4" x2="24" y2="9.5" /></g>
+                                    <g transform="rotate(180 24 24)"><line class="ray" style="--n:4" x1="24" y1="4" x2="24" y2="9.5" /></g>
+                                    <g transform="rotate(225 24 24)"><line class="ray" style="--n:5" x1="24" y1="4" x2="24" y2="9.5" /></g>
+                                    <g transform="rotate(270 24 24)"><line class="ray" style="--n:6" x1="24" y1="4" x2="24" y2="9.5" /></g>
+                                    <g transform="rotate(315 24 24)"><line class="ray" style="--n:7" x1="24" y1="4" x2="24" y2="9.5" /></g>
+                                </g>
+                                <circle class="sun-core" cx="24" cy="24" r="9.5" fill="url(#sun-core)" />
+                            </svg>
+
+                            <!-- Glyphe Lune (Dark) avec l'étoile --d:0 agrandie obligatoire -->
+                            <svg class="glyph glyph--moon" data-for="dark" viewBox="0 0 48 48">
+                                <defs>
+                                    <linearGradient id="moon-fill" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0" stop-color="#e6ecf5" />
+                                        <stop offset="1" stop-color="#6a5cff" />
+                                    </linearGradient>
+                                </defs>
+                                <g transform="translate(4 7) scale(1.5)">
+                                    <path class="moon-body" d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1Z" fill="url(#moon-fill)" />
+                                </g>
+                                <path class="star" style="--d:0" d="M37 4Q37 10 43 10Q37 10 37 16Q37 10 31 10Q37 10 37 4Z" />
+                                <path class="star" style="--d:1" d="M42 19Q42 21 44 21Q42 21 42 23Q42 21 40 21Q42 21 42 19Z" />
+                                <path class="star" style="--d:2" d="M31 17.5Q31 19 32.5 19Q31 19 31 20.5Q31 19 29.5 19Q31 19 31 17.5Z" />
+                                <path class="star" style="--d:3" d="M41 31Q41 32.5 42.5 32.5Q41 32.5 41 34Q41 32.5 39.5 32.5Q41 32.5 41 31Z" />
+                            </svg>
+
+                            <!-- Glyphe Crépuscule (Sunset) -->
+                            <svg class="glyph glyph--sunset" data-for="sunset" viewBox="0 0 48 48">
+                                <defs>
+                                    <radialGradient id="sunset-glow" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0" stop-color="#00d4ff" stop-opacity="0.95" />
+                                        <stop offset="0.45" stop-color="#6a5cff" stop-opacity="0.5" />
+                                        <stop offset="1" stop-color="#0070d1" stop-opacity="0" />
+                                    </radialGradient>
+                                    <linearGradient id="sunset-sun" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0" stop-color="#00d4ff" />
+                                        <stop offset="1" stop-color="#6a5cff" />
+                                    </linearGradient>
+                                    <clipPath id="sunset-sky"><rect x="0" y="0" width="48" height="30" /></clipPath>
+                                </defs>
+                                <circle class="sunset-glow" cx="24" cy="30" r="21" fill="url(#sunset-glow)" />
+                                <g clip-path="url(#sunset-sky)">
+                                    <circle class="sunset-sun" cx="24" cy="30" r="10" fill="url(#sunset-sun)" />
+                                </g>
+                                <line class="sunset-line" x1="7" y1="30" x2="41" y2="30" />
+                                <line class="sunset-ripple" style="--n:0" x1="14" y1="35" x2="34" y2="35" />
+                                <line class="sunset-ripple" style="--n:1" x1="19" y1="39.5" x2="29" y2="39.5" />
+                            </svg>
+                        </span>
+                    </span>
+
+                    <!-- Bouton Radio Light -->
+                    <button type="button" class="toggle__stop" role="radio" aria-checked="false" tabindex="-1" data-mood="light" aria-label="Thème clair">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></svg>
+                    </button>
+                    <!-- Bouton Radio Sunset -->
+                    <button type="button" class="toggle__stop" role="radio" aria-checked="false" tabindex="-1" data-mood="sunset" aria-label="Thème sunset">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17a5 5 0 0 1 10 0" /><path d="M2.5 17h19M5.5 20.5h13M12 5.5V8M5.3 9.8l1.6 1.6M18.7 9.8l-1.6 1.6" /></svg>
+                    </button>
+                    <!-- Bouton Radio Dark -->
+                    <button type="button" class="toggle__stop" role="radio" aria-checked="false" tabindex="-1" data-mood="dark" aria-label="Thème sombre">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1Z" /></svg>
+                    </button>
+                </div>
+
+                <!-- Bouton Son Web Audio API -->
+                <button type="button" class="sound" aria-pressed="true">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
+                        <path class="sound__wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" />
+                        <path class="sound__off" d="M16 9.5l5 5M21 9.5l-5 5" />
+                    </svg>
+                    <span class="sound__label">Son activé</span>
+                </button>
+            </div>
+
+            <!-- Bouton plein écran (icône SVG uniforme) -->
+            <button type="button" id="fullscreenToggle" class="control-btn" aria-label="Plein écran" title="Plein écran">
+                <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3" />
+                </svg>
             </button>
         </div>
-        
+
         <!-- Menu hamburger mobile -->
-        <button id="menuToggle" class="menu-hamburger" aria-label="Menu" aria-expanded="false">
+        <button type="button" id="menuToggle" class="menu-hamburger" aria-label="Menu" aria-expanded="false">
             <span></span>
             <span></span>
             <span></span>
@@ -106,7 +202,7 @@
         MAIN - Contenu principal
     ======================================== -->
     <main id="mainContent">
-        
+
         <!-- ========================================
             SECTION HERO - Présentation principale
         ======================================== -->
@@ -115,11 +211,11 @@
                 <h2 class="hero-title">
                     <span class="name-highlight">Ben Astier</span>
                 </h2>
-                <p class="hero-subtitle cyber-text">Concepteur-Développeur Web/Mobile</p>
-                <p class="hero-description">
+                <p class="hero-subtitle cyber-text" data-i18n="hero_subtitle">Concepteur-Développeur Web/Mobile</p>
+                <p class="hero-description" data-i18n="hero_description">
                     Maintenances, réparations et créations de codes
                 </p>
-                
+
                 <!-- Technologies maîtrisées -->
                 <div class="tech-stack">
                     <span class="tech-badge">HTML</span>
@@ -142,24 +238,34 @@
             SECTION CONTACT - Coordonnées
         ======================================== -->
         <section id="contact" class="section-contact">
-            <h2 class="section-title">Contact</h2>
-            
+            <h2 class="section-title" data-i18n="contact_title">Contact</h2>
+
             <div class="contact-cards">
                 <!-- Carte Email -->
                 <a href="mailto:codewebsept@gmail.com" class="contact-card email-card">
-                    <div class="card-icon">✉</div>
+                    <div class="card-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="2" y="4" width="20" height="16" rx="2" />
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                        </svg>
+                    </div>
                     <div class="card-content">
-                        <span class="card-label">Email</span>
+                        <span class="card-label" data-i18n="contact_email_label">Email</span>
                         <span class="card-value">codewebsept@gmail.com</span>
                     </div>
                     <div class="card-glow"></div>
                 </a>
-                
+
                 <!-- Carte Téléphone / WhatsApp -->
                 <a href="https://wa.me/33617015765" target="_blank" rel="noopener noreferrer" class="contact-card phone-card">
-                    <div class="card-icon">📱</div>
+                    <div class="card-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+                            <line x1="12" y1="18" x2="12.01" y2="18" />
+                        </svg>
+                    </div>
                     <div class="card-content">
-                        <span class="card-label">WhatsApp</span>
+                        <span class="card-label" data-i18n="contact_whatsapp_label">WhatsApp</span>
                         <span class="card-value"></span>
                     </div>
                     <div class="card-glow"></div>
@@ -168,64 +274,103 @@
         </section>
 
         <!-- ========================================
-            SECTION COMPETENCES - Domaines d'expertise
+            SECTION COMPÉTENCES - Domaines d'expertise
         ======================================== -->
         <section id="competences" class="section-competences">
-            <h2 class="section-title">Compétences</h2>
-            
+            <h2 class="section-title" data-i18n="skills_title">Compétences</h2>
+
             <div class="competences-grid">
                 <!-- Compétence Android -->
                 <article class="competence-card">
                     <div class="card-header">
-                        <span class="card-icon">🤖</span>
-                        <h3>Android</h3>
+                        <span class="card-icon">
+                            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="5" y="8" width="14" height="11" rx="2" />
+                                <path d="M8 8V6a4 4 0 0 1 8 0v2M7 3l2 2M17 3l-2 2M9 13h.01M15 13h.01" />
+                            </svg>
+                        </span>
+                        <h3 data-i18n="skill_android_title">Android</h3>
                     </div>
-                    <p>Root, réparations hardware, débloquages BootLoader, RAZ, Updates applications, ByPass...</p>
+                    <p data-i18n="skill_android_desc">Root, réparations hardware, débloquages BootLoader, RAZ, Updates applications, ByPass...</p>
+                    <svg class="svg-icon zoom-hint-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
                 </article>
-                
+
                 <!-- Compétence Windows -->
                 <article class="competence-card">
                     <div class="card-header">
-                        <span class="card-icon">🪟</span>
-                        <h3>Windows</h3>
+                        <span class="card-icon">
+                            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="3" y="3" width="8" height="8" />
+                                <rect x="13" y="3" width="8" height="8" />
+                                <rect x="3" y="13" width="8" height="8" />
+                                <rect x="13" y="13" width="8" height="8" />
+                            </svg>
+                        </span>
+                        <h3 data-i18n="skill_windows_title">Windows</h3>
                     </div>
-                    <p>Maintenances, réparations, updates hardware, installations logiciels et matériels, Améliorations du système, ventes de licences, sur Ordinateurs portables et Fixes, Devis pour achats.</p>
+                    <p data-i18n="skill_windows_desc">Maintenances, réparations, updates hardware, installations logiciels et matériels, Améliorations du système, ventes de licences, sur Ordinateurs portables et Fixes, Devis pour achats.</p>
+                    <svg class="svg-icon zoom-hint-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
                 </article>
-                
+
                 <!-- Compétence Macintosh -->
                 <article class="competence-card">
                     <div class="card-header">
-                        <span class="card-icon">🍎</span>
-                        <h3>Macintosh</h3>
+                        <span class="card-icon">
+                            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="2" y="3" width="20" height="14" rx="2" />
+                                <line x1="8" y1="21" x2="16" y2="21" />
+                                <line x1="12" y1="17" x2="12" y2="21" />
+                            </svg>
+                        </span>
+                        <h3 data-i18n="skill_mac_title">Macintosh</h3>
                     </div>
-                    <p>Installation de l'OS "système d'exploitation" (selon matériels).</p>
+                    <p data-i18n="skill_mac_desc">Installation de l'OS "système d'exploitation" (selon matériels).</p>
+                    <svg class="svg-icon zoom-hint-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
                 </article>
-                
+
                 <!-- Compétence Linux -->
                 <article class="competence-card">
                     <div class="card-header">
-                        <span class="card-icon">🐧</span>
-                        <h3>Linux</h3>
+                        <span class="card-icon">
+                            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <polyline points="4 17 10 11 4 5" />
+                                <line x1="12" y1="19" x2="20" y2="19" />
+                            </svg>
+                        </span>
+                        <h3 data-i18n="skill_linux_title">Linux</h3>
                     </div>
-                    <p>Installations de l'OS "système d'exploitation" quasi toutes les versions dont KaliLinux (selon matériels).</p>
+                    <p data-i18n="skill_linux_desc">Installations de l'OS "système d'exploitation" quasi toutes les versions dont KaliLinux (selon matériels).</p>
+                    <svg class="svg-icon zoom-hint-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
                 </article>
-                
+
                 <!-- Compétence Réseaux -->
                 <article class="competence-card">
                     <div class="card-header">
-                        <span class="card-icon">🌐</span>
-                        <h3>LAN & WLAN</h3>
+                        <span class="card-icon">
+                            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="2" y1="12" x2="22" y2="12" />
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                            </svg>
+                        </span>
+                        <h3 data-i18n="skill_lan_title">LAN &amp; WLAN</h3>
                     </div>
-                    <p>Réglages routers/modems, Monitoring, N.A.S, installation matériels switch "multiplicateurs de port Ethernet" et câblages, baies de brassages, config sur certains servers.</p>
+                    <p data-i18n="skill_lan_desc">Réglages routers/modems, Monitoring, N.A.S, installation matériels switch "multiplicateurs de port Ethernet" et câblages, baies de brassages, config sur certains servers.</p>
+                    <svg class="svg-icon zoom-hint-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
                 </article>
-                
+
                 <!-- Compétence FTTH -->
                 <article class="competence-card">
                     <div class="card-header">
-                        <span class="card-icon">💡</span>
-                        <h3>FTTH - Fibre Optique</h3>
+                        <span class="card-icon">
+                            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                            </svg>
+                        </span>
+                        <h3 data-i18n="skill_ftth_title">FTTH - Fibre Optique</h3>
                     </div>
-                    <p>Pose PTO, Tirage de ligne, Optimisation de l'atténuation du signal "vitesse".</p>
+                    <p data-i18n="skill_ftth_desc">Pose PTO, Tirage de ligne, Optimisation de l'atténuation du signal "vitesse".</p>
+                    <svg class="svg-icon zoom-hint-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
                 </article>
             </div>
         </section>
@@ -234,32 +379,60 @@
             SECTION SERVICES - Prestations proposées
         ======================================== -->
         <section id="services" class="section-services">
-            <h2 class="section-title">Services</h2>
-            
+            <h2 class="section-title" data-i18n="services_title">Services</h2>
+
             <div class="services-list">
                 <div class="service-item">
-                    <span class="service-icon">💻</span>
-                    <span class="service-text">Développement Web & Mobile</span>
+                    <span class="service-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <polyline points="16 18 22 12 16 6" />
+                            <polyline points="8 6 2 12 8 18" />
+                        </svg>
+                    </span>
+                    <span class="service-text" data-i18n="service_web">Développement Web &amp; Mobile</span>
                 </div>
                 <div class="service-item">
-                    <span class="service-icon">🔧</span>
-                    <span class="service-text">Maintenance & Réparation PC</span>
+                    <span class="service-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                        </svg>
+                    </span>
+                    <span class="service-text" data-i18n="service_pc">Maintenance &amp; Réparation PC</span>
                 </div>
                 <div class="service-item">
-                    <span class="service-icon">📱</span>
-                    <span class="service-text">Réparation Smartphones</span>
+                    <span class="service-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+                            <line x1="12" y1="18" x2="12.01" y2="18" />
+                        </svg>
+                    </span>
+                    <span class="service-text" data-i18n="service_phone">Réparation Smartphones</span>
                 </div>
                 <div class="service-item">
-                    <span class="service-icon">🌐</span>
-                    <span class="service-text">Configuration Réseaux</span>
+                    <span class="service-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="2" y1="12" x2="22" y2="12" />
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                        </svg>
+                    </span>
+                    <span class="service-text" data-i18n="service_net">Configuration Réseaux</span>
                 </div>
                 <div class="service-item">
-                    <span class="service-icon">💡</span>
-                    <span class="service-text">Installation Fibre Optique</span>
+                    <span class="service-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                        </svg>
+                    </span>
+                    <span class="service-text" data-i18n="service_fiber">Installation Fibre Optique</span>
                 </div>
                 <div class="service-item">
-                    <span class="service-icon">🛡️</span>
-                    <span class="service-text">Sécurité Informatique</span>
+                    <span class="service-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg>
+                    </span>
+                    <span class="service-text" data-i18n="service_sec">Sécurité Informatique</span>
                 </div>
             </div>
         </section>
@@ -268,250 +441,368 @@
             SECTION HOBBY - Passions personnelles
         ======================================== -->
         <section id="hobby" class="section-hobby">
-            <h2 class="section-title">Hobby Personnel</h2>
-            <p class="hobby-disclaimer">* Tout en restant dans les clous légaux bien sûr...</p>
-            
+            <h2 class="section-title" data-i18n="hobby_title">Hobby Personnel</h2>
+            <p class="hobby-disclaimer" data-i18n="hobby_disclaimer">* Tout en restant dans les clous légaux bien sûr...</p>
+
             <div class="hobby-content">
                 <!-- Bornes d'arcade -->
                 <article class="hobby-item">
-                    <h3>🕹️ Bornes d'Arcade</h3>
-                    <p>Créations de bornes d'arcades, leurs FrontEnds et émulateurs de jeux rétro "Batocera, EmulationStation, RetroArch, Recalbox, LaunchBox/BigBox, Pegasus..." Mame, ScummVM, PS3, Wii, Switch, Ps3, Xbox et 360 etc...</p>
+                    <h3>
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="12" x2="10" y2="12" /><line x1="8" y1="10" x2="8" y2="14" /><line x1="15" y1="13" x2="15.01" y2="13" /><line x1="18" y1="11" x2="18.01" y2="11" /><rect x="2" y="6" width="20" height="12" rx="2" /></svg>
+                        <span data-i18n="hobby_arcade_title">Bornes d'Arcade</span>
+                    </h3>
+                    <p data-i18n="hobby_arcade_desc">Créations de bornes d'arcades, leurs FrontEnds et émulateurs de jeux rétro "Batocera, EmulationStation, RetroArch, Recalbox, LaunchBox/BigBox, Pegasus..." Mame, ScummVM, PS3, Wii, Switch, Ps3, Xbox et 360 etc...</p>
+                    <svg class="svg-icon zoom-hint-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
                 </article>
-                
+
                 <!-- Hacks consoles -->
                 <article class="hobby-item">
-                    <h3>🎮 Exploits Consoles</h3>
-                    <p>Hacks "Exploits" sur consoles Ps2, Ps3, Ps4, Ps5 "selon version", créations de servers PSN Local ou distants pour logiciels, jeux et homebrews.</p>
+                    <h3>
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" /><rect x="9" y="9" width="6" height="6" /><line x1="9" y1="1" x2="9" y2="4" /><line x1="15" y1="1" x2="15" y2="4" /><line x1="9" y1="20" x2="9" y2="23" /><line x1="15" y1="20" x2="15" y2="23" /></svg>
+                        <span data-i18n="hobby_console_title">Exploits Consoles</span>
+                    </h3>
+                    <p data-i18n="hobby_console_desc">Hacks "Exploits" sur consoles Ps2, Ps3, Ps4, Ps5 "selon version", créations de servers PSN Local ou distants pour logiciels, jeux et homebrews.</p>
+                    <svg class="svg-icon zoom-hint-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
                 </article>
-                
+
                 <!-- Monitoring réseaux -->
                 <article class="hobby-item">
-                    <h3>📡 Monitoring Réseaux</h3>
-                    <p>Monitoring réseaux LAN, WLAN "Hacks"... quelques créations de sites WEB.</p>
+                    <h3>
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0" /><path d="M1.42 9a16 16 0 0 1 21.16 0" /><path d="M8.53 16.11a6 6 0 0 1 6.95 0" /><line x1="12" y1="20" x2="12.01" y2="20" /></svg>
+                        <span data-i18n="hobby_net_title">Monitoring Réseaux</span>
+                    </h3>
+                    <p data-i18n="hobby_net_desc">Monitoring réseaux LAN, WLAN "Hacks"... quelques créations de sites WEB.</p>
+                    <svg class="svg-icon zoom-hint-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
                 </article>
-                
+
                 <!-- Drones -->
                 <article class="hobby-item">
-                    <h3>🚁 Drones</h3>
-                    <p>Je fabrique aussi des drones en récupérant des pièces à droite et à gauche.</p>
+                    <h3>
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" /><circle cx="5" cy="5" r="2" /><circle cx="19" cy="5" r="2" /><circle cx="5" cy="19" r="2" /><circle cx="19" cy="19" r="2" /><line x1="7" y1="7" x2="10" y2="10" /><line x1="17" y1="7" x2="14" y2="10" /><line x1="7" y1="17" x2="10" y2="14" /><line x1="17" y1="17" x2="14" y2="14" /></svg>
+                        <span data-i18n="hobby_drone_title">Drones</span>
+                    </h3>
+                    <p data-i18n="hobby_drone_desc">Je fabrique aussi des drones en récupérant des pièces à droite et à gauche.</p>
+                    <svg class="svg-icon zoom-hint-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
                 </article>
-                
+
                 <!-- Électronique -->
                 <article class="hobby-item">
-                    <h3>🔌 Électronique</h3>
-                    <p>Conceptions électrotechniques et électroniques sur Raspberry "Arduino", en ce moment sur le flipper zero "amplification du signal et nombreuses autres utilités grâce au composant Arduino...j'adore les Tesla".</p>
+                    <h3>
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v6M9 4h6M7 8h10v6a5 5 0 0 1-10 0V8zM12 19v3" /></svg>
+                        <span data-i18n="hobby_elec_title">Électronique</span>
+                    </h3>
+                    <p data-i18n="hobby_elec_desc">Conceptions électrotechniques et électroniques sur Raspberry "Arduino", en ce moment sur le flipper zero "amplification du signal et nombreuses autres utilités grâce au composant Arduino...j'adore les Tesla".</p>
+                    <svg class="svg-icon zoom-hint-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
                 </article>
-                
+
                 <!-- Crypto & Deep -->
                 <article class="hobby-item">
-                    <h3>🔐 Crypto & Exploration</h3>
-                    <p>Je touches aussi un peu à l'environnement de la cryptomonnaie "légèrement sans plus" création de Wallet, échanges, achats et pertes aussi ça va avec... Le Deep est mon espace de jeu surtout le côté Dark où se trouve les vraies réponses... "Tor et newsgroups"... voilà voilà... vous en savez un peu plus sur ma personne maintenant.</p>
+                    <h3>
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+                        <span data-i18n="hobby_crypto_title">Crypto &amp; Exploration</span>
+                    </h3>
+                    <p data-i18n="hobby_crypto_desc">Je touches aussi un peu à l'environnement de la cryptomonnaie "légèrement sans plus" création de Wallet, échanges, achats et pertes aussi ça va avec... Le Deep est mon espace de jeu surtout le côté Dark où se trouve les vraies réponses... "Tor et newsgroups"... voilà voilà... vous en savez un peu plus sur ma personne maintenant.</p>
+                    <svg class="svg-icon zoom-hint-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
                 </article>
             </div>
         </section>
 
         <!-- ========================================
-            SECTION CREATIONS - Projets réalisés
+            SECTION CRÉATIONS - Projets réalisés
         ======================================== -->
         <section id="creations" class="section-creations">
-            <h2 class="section-title">Mes Créations</h2>
-            <p class="creations-intro">Découvrez quelques-uns de mes projets personnels et démos techniques.</p>
-            
+            <h2 class="section-title" data-i18n="creations_title">Mes Créations</h2>
+            <p class="creations-intro" data-i18n="creations_intro">Découvrez quelques-uns de mes projets personnels et démos techniques.</p>
+
             <div class="creations-grid">
-                <!-- Projet BlackJack -->
-                <a href="https://septieme7.github.io/blackjack7/" target="_blank" rel="noopener noreferrer" class="creation-card">
-                    <div class="creation-icon">🃏</div>
+                <!-- 1. Deep-Pass Password Manager -->
+                <a href="https://github.com/Septieme7/Deep-Pass-Password-Manager.git" target="_blank" rel="noopener noreferrer" class="creation-card">
+                    <div class="creation-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+                    </div>
                     <div class="creation-content">
-                        <h3>BlackJack 7</h3>
-                        <p>Jeu de BlackJack avec interface cyberpunk</p>
+                        <h3>Deep-Pass</h3>
+                        <p data-i18n="crea_deeppass_desc">Gestionnaire de mots de passe sécurisé</p>
                     </div>
                     <div class="creation-glow"></div>
                 </a>
-                
-                <!-- Projet Horloge -->
-                <a href="https://septieme7.github.io/BenTrix7-Horloge1/" target="_blank" rel="noopener noreferrer" class="creation-card">
-                    <div class="creation-icon">🕐</div>
+
+                <!-- 2. Shizuku Rec Call -->
+                <a href="https://septieme7.github.io/Shizuku-Rec-Call/" target="_blank" rel="noopener noreferrer" class="creation-card">
+                    <div class="creation-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2" /><line x1="12" y1="18" x2="12.01" y2="18" /></svg>
+                    </div>
                     <div class="creation-content">
-                        <h3>BenTrix7 Horloge</h3>
-                        <p>Horloge numérique avec effets visuels</p>
+                        <h3>Shizuku Rec Call</h3>
+                        <p data-i18n="crea_shizuku_desc">Enregistrement d'appels via Shizuku</p>
                     </div>
                     <div class="creation-glow"></div>
                 </a>
-                
-                <!-- Projet PassWORLD -->
-                <a href="https://septieme7.github.io/PassWORLD/" target="_blank" rel="noopener noreferrer" class="creation-card">
-                    <div class="creation-icon">🔐</div>
+
+                <!-- 3. Intermec SG20T Guide -->
+                <a href="https://septieme7.github.io/Intermec-SG20T-Guide/" target="_blank" rel="noopener noreferrer" class="creation-card">
+                    <div class="creation-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14M8 5v14M12 5v14M17 5v14M21 5v14" /></svg>
+                    </div>
                     <div class="creation-content">
-                        <h3>PassWORLD</h3>
-                        <p>Générateur et vérificateur de mots de passe</p>
+                        <h3>Intermec SG20T Guide</h3>
+                        <p data-i18n="crea_intermec_desc">Guide de configuration scanner Intermec SG20T</p>
                     </div>
                     <div class="creation-glow"></div>
                 </a>
-                
-                <!-- Projet SoundBoard -->
-                <a href="https://septieme7.github.io/SoundBoard7/" target="_blank" rel="noopener noreferrer" class="creation-card">
-                    <div class="creation-icon">🎵</div>
+
+                <!-- 4. Supabase Backup Guide -->
+                <a href="https://septieme7.github.io/Supabase-Backup-Guide/" target="_blank" rel="noopener noreferrer" class="creation-card">
+                    <div class="creation-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" /><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" /></svg>
+                    </div>
                     <div class="creation-content">
-                        <h3>SoundBoard 7</h3>
-                        <p>Table de mixage sonore interactive</p>
+                        <h3>Supabase Backup Guide</h3>
+                        <p data-i18n="crea_supabase_desc">Guide de sauvegarde et restauration Supabase</p>
                     </div>
                     <div class="creation-glow"></div>
                 </a>
-                
-                <!-- Projet Dice -->
-                <a href="https://septieme7.github.io/Dice-7000/" target="_blank" rel="noopener noreferrer" class="creation-card">
-                    <div class="creation-icon">🎲</div>
+
+                <!-- 5. iCarsoft Guide -->
+                <a href="https://septieme7.github.io/iCarsoft-Guide/" target="_blank" rel="noopener noreferrer" class="creation-card">
+                    <div class="creation-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg>
+                    </div>
                     <div class="creation-content">
-                        <h3>Dice 7000</h3>
-                        <p>Simulateur de dés avec animations 3D</p>
+                        <h3>iCarsoft Guide</h3>
+                        <p data-i18n="crea_icarsoft_desc">Guide complet de diagnostic auto iCarsoft</p>
                     </div>
                     <div class="creation-glow"></div>
                 </a>
-                
-                <!-- Projet Java -->
-                <a href="https://septieme7.github.io/Java-first-tentative/" target="_blank" rel="noopener noreferrer" class="creation-card">
-                    <div class="creation-icon">☕</div>
+
+                <!-- 6. Guide PS3 Dev Mohasi -->
+                <a href="https://septieme7.github.io/Guide-PS3-Dev-Mohasi/" target="_blank" rel="noopener noreferrer" class="creation-card">
+                    <div class="creation-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="12" x2="10" y2="12" /><line x1="8" y1="10" x2="8" y2="14" /><line x1="15" y1="13" x2="15.01" y2="13" /><line x1="18" y1="11" x2="18.01" y2="11" /><rect x="2" y="6" width="20" height="12" rx="2" /></svg>
+                    </div>
                     <div class="creation-content">
-                        <h3>Java First</h3>
-                        <p>Premières expérimentations avec Java</p>
+                        <h3>Guide PS3 Dev Mohasi</h3>
+                        <p data-i18n="crea_ps3dev_desc">Documentation et guide développement PS3</p>
                     </div>
                     <div class="creation-glow"></div>
                 </a>
-                
-                <!-- Projet Matrix -->
-                <a href="https://septieme7.github.io/Pilules-Matrix7/" target="_blank" rel="noopener noreferrer" class="creation-card">
-                    <div class="creation-icon">💊</div>
+
+                <!-- 7. Guide PS3 PS2 Classics -->
+                <a href="https://septieme7.github.io/Guide-PS3-PS2-Classics/" target="_blank" rel="noopener noreferrer" class="creation-card">
+                    <div class="creation-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2" /><circle cx="12" cy="12" r="3" /></svg>
+                    </div>
                     <div class="creation-content">
-                        <h3>Pilules Matrix</h3>
-                        <p>Effet visuel Matrix avec particules</p>
+                        <h3>Guide PS3 PS2 Classics</h3>
+                        <p data-i18n="crea_ps2classics_desc">Guide de conversion et lancement PS2 Classics sur PS3</p>
                     </div>
                     <div class="creation-glow"></div>
                 </a>
-                
-                <!-- Projet Java Pas Bien -->
-                <a href="https://septieme7.github.io/JAVA-pas-bien/" target="_blank" rel="noopener noreferrer" class="creation-card">
-                    <div class="creation-icon">⚠️</div>
+
+                <!-- 8. Ps3 Aides By LvSs7 -->
+                <a href="https://septieme7.github.io/Ps3-Aides-By-LvSs7/" target="_blank" rel="noopener noreferrer" class="creation-card">
+                    <div class="creation-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+                    </div>
                     <div class="creation-content">
-                        <h3>Java Pas Bien</h3>
-                        <p>Expérimentations avancées Java</p>
+                        <h3>PS3 Aides By LvSs7</h3>
+                        <p data-i18n="crea_ps3aides_desc">Portail d'aides, tutoriels et ressources PS3</p>
                     </div>
                     <div class="creation-glow"></div>
                 </a>
-                
-                <!-- Projet PayDay -->
-                <a href="https://septieme7.github.io/PayDay7/" target="_blank" rel="noopener noreferrer" class="creation-card">
-                    <div class="creation-icon">💰</div>
+
+                <!-- 9. PS3 Server privés et XLink Kai -->
+                <a href="https://septieme7.github.io/PS3-Server_prives-et-XLink_Kai/" target="_blank" rel="noopener noreferrer" class="creation-card">
+                    <div class="creation-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><line x1="2" y1="12" x2="22" y2="12" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>
+                    </div>
                     <div class="creation-content">
-                        <h3>PayDay 7</h3>
-                        <p>Calculateur de paie et budget</p>
+                        <h3>PS3 Serveurs &amp; XLink Kai</h3>
+                        <p data-i18n="crea_xlink_desc">Serveurs privés PS3 et configuration XLink Kai</p>
                     </div>
                     <div class="creation-glow"></div>
                 </a>
-                
-                <!-- Projet Clean Files -->
-                <a href="https://septieme7.github.io/Clean-Files-7/" target="_blank" rel="noopener noreferrer" class="creation-card">
-                    <div class="creation-icon">🧹</div>
+
+                <!-- 10. Devis Pro V2 -->
+                <a href="https://septieme7.github.io/Devis-Pro-V2/" target="_blank" rel="noopener noreferrer" class="creation-card">
+                    <div class="creation-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /></svg>
+                    </div>
                     <div class="creation-content">
-                        <h3>Clean Files 7</h3>
-                        <p>Outil de nettoyage de fichiers</p>
+                        <h3>Devis Pro V2</h3>
+                        <p data-i18n="crea_devis_desc">Générateur professionnel de devis et facturation</p>
                     </div>
                     <div class="creation-glow"></div>
                 </a>
-                
-                <!-- Projet DeepBuzz -->
-                <a href="https://septieme7.github.io/DeepBuzz/" target="_blank" rel="noopener noreferrer" class="creation-card">
-                    <div class="creation-icon">🐝</div>
+
+                <!-- 11. CleanFiles v2 -->
+                <a href="https://septieme7.github.io/CleanFiles-v2/index.html" target="_blank" rel="noopener noreferrer" class="creation-card">
+                    <div class="creation-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 6 5 6 21 6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>
+                    </div>
                     <div class="creation-content">
-                        <h3>DeepBuzz</h3>
-                        <p>Jeu de réflexion buzz</p>
+                        <h3>CleanFiles v2</h3>
+                        <p data-i18n="crea_cleanv2_desc">Outil avancé de nettoyage et gestion de fichiers</p>
                     </div>
                     <div class="creation-glow"></div>
                 </a>
-                
-                <!-- Projet Background Tuning -->
-                <a href="https://septieme7.github.io/Background-Tunning/" target="_blank" rel="noopener noreferrer" class="creation-card">
-                    <div class="creation-icon">🎨</div>
+
+                <!-- 12. Conso Comptoir -->
+                <a href="https://septieme7.github.io/Conso-Comptoir/" target="_blank" rel="noopener noreferrer" class="creation-card">
+                    <div class="creation-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1" /><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" /><line x1="6" y1="2" x2="6" y2="4" /><line x1="10" y1="2" x2="10" y2="4" /><line x1="14" y1="2" x2="14" y2="4" /></svg>
+                    </div>
                     <div class="creation-content">
-                        <h3>Background Tuning</h3>
-                        <p>Éditeur d'arrière-plans dynamiques</p>
+                        <h3>Conso Comptoir</h3>
+                        <p data-i18n="crea_conso_desc">Gestionnaire interactif de consommations au comptoir</p>
                     </div>
                     <div class="creation-glow"></div>
                 </a>
-                
-                <!-- Projet Clavier -->
+
+                <!-- 13. Clavier AZERTY -->
                 <a href="https://septieme7.github.io/Clavier-AZERTY-Fran-ais/" target="_blank" rel="noopener noreferrer" class="creation-card">
-                    <div class="creation-icon">⌨️</div>
+                    <div class="creation-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="M6 8h.001M10 8h.001M14 8h.001M18 8h.001M8 12h.001M12 12h.001M16 12h.001M7 16h10" /></svg>
+                    </div>
                     <div class="creation-content">
                         <h3>Clavier AZERTY</h3>
-                        <p>Clavier virtuel français interactif</p>
-                    </div>
-                    <div class="creation-glow"></div>
-                </a>
-                
-                <!-- Projet Tableaux d'Art -->
-                <a href="https://septieme7.github.io/Tableaux-D-art/" target="_blank" rel="noopener noreferrer" class="creation-card">
-                    <div class="creation-icon">🖼️</div>
-                    <div class="creation-content">
-                        <h3>Tableaux d'Art</h3>
-                        <p>Galerie d'art numérique interactive</p>
+                        <p data-i18n="crea_kb_desc">Clavier virtuel français interactif</p>
                     </div>
                     <div class="creation-glow"></div>
                 </a>
 
-            <!-- First Clik7 -->
-            <div class="creation-card">
-                <a href="https://github.com/Septieme7/FirstClik7.git" target="_blank" rel="noopener noreferrer" class="card-content-link">
-                    <div class="creation-icon">📲</div>
+                <!-- 14. Background Tuning -->
+                <a href="https://septieme7.github.io/Background-Tunning/" target="_blank" rel="noopener noreferrer" class="creation-card">
+                    <div class="creation-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" /><circle cx="17.5" cy="10.5" r=".5" /><circle cx="8.5" cy="7.5" r=".5" /><circle cx="6.5" cy="12.5" r=".5" /><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /></svg>
+                    </div>
                     <div class="creation-content">
-                        <h3>First Clik7</h3>
-                        <p>Premier projet d'application Android.</p>
-                        <a href="https://github.com/Septieme7/FirstClik7/raw/main/Apk%20non%20sign%C3%A9e/First%20Clik7%20App.apk" download="FirstClik7_App.apk" class="download-btn">📥 DL Apk</a>
+                        <h3>Background Tuning</h3>
+                        <p data-i18n="crea_bg_desc">Éditeur d'arrière-plans dynamiques</p>
+                    </div>
+                    <div class="creation-glow"></div>
+                </a>
+
+                <!-- 15. DeepBuzz -->
+                <a href="https://septieme7.github.io/DeepBuzz/" target="_blank" rel="noopener noreferrer" class="creation-card">
+                    <div class="creation-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                    </div>
+                    <div class="creation-content">
+                        <h3>DeepBuzz</h3>
+                        <p data-i18n="crea_buzz_desc">Jeu de réflexion buzz</p>
+                    </div>
+                    <div class="creation-glow"></div>
+                </a>
+
+                <!-- 16. Java Pas Bien -->
+                <a href="https://septieme7.github.io/JAVA-pas-bien/" target="_blank" rel="noopener noreferrer" class="creation-card">
+                    <div class="creation-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>
+                    </div>
+                    <div class="creation-content">
+                        <h3>Java Pas Bien</h3>
+                        <p data-i18n="crea_java2_desc">Expérimentations avancées Java</p>
+                    </div>
+                    <div class="creation-glow"></div>
+                </a>
+
+                <!-- 17. PayDay 7 -->
+                <a href="https://septieme7.github.io/PayDay7/" target="_blank" rel="noopener noreferrer" class="creation-card">
+                    <div class="creation-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>
+                    </div>
+                    <div class="creation-content">
+                        <h3>PayDay 7</h3>
+                        <p data-i18n="crea_payday_desc">Calculateur de paie et budget</p>
+                    </div>
+                    <div class="creation-glow"></div>
+                </a>
+
+                <!-- 18. PassWORLD -->
+                <a href="https://septieme7.github.io/PassWORLD/" target="_blank" rel="noopener noreferrer" class="creation-card">
+                    <div class="creation-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+                    </div>
+                    <div class="creation-content">
+                        <h3>PassWORLD</h3>
+                        <p data-i18n="crea_pass_desc">Générateur et vérificateur de mots de passe</p>
+                    </div>
+                    <div class="creation-glow"></div>
+                </a>
+
+                <!-- 19. SoundBoard 7 -->
+                <a href="https://septieme7.github.io/SoundBoard7/" target="_blank" rel="noopener noreferrer" class="creation-card">
+                    <div class="creation-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>
+                    </div>
+                    <div class="creation-content">
+                        <h3>SoundBoard 7</h3>
+                        <p data-i18n="crea_sound_desc">Table de mixage sonore interactive</p>
+                    </div>
+                    <div class="creation-glow"></div>
+                </a>
+
+                <!-- 20. Dice 7000 -->
+                <a href="https://septieme7.github.io/Dice-7000/" target="_blank" rel="noopener noreferrer" class="creation-card">
+                    <div class="creation-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1" /><circle cx="15.5" cy="8.5" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="8.5" cy="15.5" r="1" /><circle cx="15.5" cy="15.5" r="1" /></svg>
+                    </div>
+                    <div class="creation-content">
+                        <h3>Dice 7000</h3>
+                        <p data-i18n="crea_dice_desc">Simulateur de dés avec animations 3D</p>
+                    </div>
+                    <div class="creation-glow"></div>
+                </a>
+
+                <!-- 21. Pilules Matrix -->
+                <a href="https://septieme7.github.io/Pilules-Matrix7/" target="_blank" rel="noopener noreferrer" class="creation-card">
+                    <div class="creation-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z" /><path d="m8.5 8.5 7 7" /></svg>
+                    </div>
+                    <div class="creation-content">
+                        <h3>Pilules Matrix</h3>
+                        <p data-i18n="crea_matrix_desc">Effet visuel Matrix avec particules</p>
+                    </div>
+                    <div class="creation-glow"></div>
+                </a>
+
+                <!-- 22. BlackJack 7 -->
+                <a href="https://septieme7.github.io/blackjack7/" target="_blank" rel="noopener noreferrer" class="creation-card">
+                    <div class="creation-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2" /><path d="M12 8l3 4-3 4-3-4 3-4z" /></svg>
+                    </div>
+                    <div class="creation-content">
+                        <h3>BlackJack 7</h3>
+                        <p data-i18n="crea_blackjack_desc">Jeu de BlackJack avec interface cyberpunk</p>
+                    </div>
+                    <div class="creation-glow"></div>
+                </a>
+
+                <!-- 23. BenTrix7 Horloge -->
+                <a href="https://septieme7.github.io/BenTrix7-Horloge1/" target="_blank" rel="noopener noreferrer" class="creation-card">
+                    <div class="creation-icon">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
+                    </div>
+                    <div class="creation-content">
+                        <h3>BenTrix7 Horloge</h3>
+                        <p data-i18n="crea_clock_desc">Horloge numérique avec effets visuels</p>
                     </div>
                     <div class="creation-glow"></div>
                 </a>
             </div>
-
-            <!-- Wanted7 -->
-            <div class="creation-card">
-                <a href="https://github.com/Septieme7/Wanted7.git" target="_blank" rel="noopener noreferrer" class="card-content-link">
-                    <div class="creation-icon">📲</div>
-                    <div class="creation-content">
-                        <h3>Wanted7</h3>
-                        <p>Test fonction Android</p>
-                        <a href="https://github.com/Septieme7/Wanted7/raw/main/apk%20non%20sign%C3%A9e/Wanted7.apk" download="Wanted7.rar" class="download-btn">📥 DL Apk</a>
-                    </div>
-                    <div class="creation-glow"></div>
-                </a>
-            </div>
-
-            <!-- Liste de courses v2-->
-                <a href="https://septieme7.github.io/Liste-Courses-V2/" target="_blank" rel="noopener noreferrer" class="creation-card">
-                    <div class="creation-icon">🛒</div>
-                    <div class="creation-content">
-                        <h3>Liste-Courses-V2</h3>
-                        <p>Tout pour faire ces courses</p>
-                    </div>
-                    <div class="creation-glow"></div>
-                </a>
-                            <!-- Goldorak DB -->
-                <a href="https://github.com/Septieme7/Goldorak-DB-react-NodeJS-tailwind.git" target="_blank" rel="noopener noreferrer" class="creation-card">
-                    <div class="creation-icon">🤖</div>
-                    <div class="creation-content">
-                        <h3>Goldorak Database</h3>
-                        <p>Tout sur Grendizer</p>
-                    </div>
-                    <div class="creation-glow"></div>
-                </a>
-
-
         </section>
     </main>
 
     <!-- ========================================
-        BOUTON RETOUR EN HAUT
+        BOUTON RETOUR EN HAUT - Flèche animée 3 chevrons
     ======================================== -->
-    <button id="scrollToTop" class="scroll-top-btn" aria-label="Retour en haut" title="Retour en haut">
-        <span class="arrow-up">↑</span>
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Retour en haut">
+        <span class="box">
+            <span></span>
+            <span></span>
+            <span></span>
+        </span>
     </button>
 
     <!-- ========================================
@@ -521,12 +812,13 @@
         <div class="footer-content">
             <!-- Message tarification -->
             <p class="pricing-notice">
-                👾 Pour une prestation, n'hésitez pas à me contacter directement par email ou WhatsApp.
+                <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2" /><line x1="9" y1="11" x2="9.01" y2="11" /><line x1="15" y1="11" x2="15.01" y2="11" /><path d="M9 15h6" /></svg>
+                <span data-i18n="footer_pricing">Pour une prestation, n'hésitez pas à me contacter directement par email ou WhatsApp.</span>
             </p>
-            
+
             <!-- Copyright -->
             <p class="copyright">
-                © <span id="currentYear"></span> CodeWebSept - <strong>By Seven</strong> - Tous droits réservés
+                &copy; <span id="currentYear"></span> CodeWebSept - <strong>By Seven</strong> - <span data-i18n="footer_rights">Tous droits réservés</span>
             </p>
         </div>
     </footer>
@@ -536,13 +828,18 @@
     ======================================== -->
     <div id="zoomOverlay" class="zoom-overlay"></div>
     <div id="zoomContainer" class="zoom-container">
-        <button id="zoomCloseBtn" class="zoom-close">✕</button>
+        <button type="button" id="zoomCloseBtn" class="zoom-close" aria-label="Fermer">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+        </button>
         <div id="zoomContent"></div>
     </div>
 
     <!-- ========================================
-        SCRIPT JAVASCRIPT EXTERNE
+        SCRIPT JAVASCRIPT EXTERNE MODULAIRE
     ======================================== -->
-    <script src="assets/js/script.js"></script>
+    <script type="module" src="assets/js/script.js"></script>
 </body>
 </html>
